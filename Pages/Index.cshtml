@@ -1,0 +1,825 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "AmexLP - Credit Cards, Rewards & Banking";
+    Layout = null; // Self-contained full page layout
+}
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            amex: {
+                                navy: '#00175A',
+                                deepBlue: '#002663',
+                                blue: '#006FCF',
+                                lightBlue: '#E6F0FA',
+                                gold: '#D4AF37',
+                                platinum: '#E5E4E2',
+                                darkGold: '#B8860B',
+                                charcoal: '#1A1A1A'
+                            }
+                        },
+                        fontFamily: {
+                            sans: ['Inter', 'sans-serif'],
+                        }
+                    }
+                }
+            }
+    </script>
+    <style>
+            /* Card Flip & 3D Effects */
+            .perspective-1000 {
+                perspective: 1000px;
+            }
+            .transform-style-3d {
+                transform-style: preserve-3d;
+                transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .backface-hidden {
+                backface-visibility: hidden;
+            }
+            .rotate-y-180 {
+                transform: rotateY(180deg);
+            }
+
+            /* Amex Card Metallic Gradients */
+            .bg-platinum-card {
+                background: linear-gradient(135deg, #f5f5f7 0%, #d1d5db 35%, #ffffff 50%, #9ca3af 80%, #e5e7eb 100%);
+            }
+            .bg-gold-card {
+                background: linear-gradient(135deg, #e6c667 0%, #fef08a 30%, #d4af37 60%, #996515 100%);
+            }
+            .bg-blue-card {
+                background: linear-gradient(135deg, #1e40af 0%, #3b82f6 40%, #002663 85%, #0f172a 100%);
+            }
+
+            /* Custom Glassmorphism */
+            .glass-panel {
+                background: rgba(255, 255, 255, 0.08);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.18);
+            }
+
+            /* Metallic Chip */
+            .chip-gradient {
+                background: linear-gradient(135deg, #eab308 0%, #fef08a 50%, #ca8a04 100%);
+            }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased selection:bg-amex-blue selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-amex-navy text-white text-xs py-2 px-4 border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="bg-amex-blue text-white font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">Welcome Offer</span>
+                <span class="hidden sm:inline text-gray-300">Earn up to 80,000 Membership Rewards® Points with select Cards.</span>
+            </div>
+            <div class="flex items-center space-x-4 text-gray-300">
+                <a href="#cards" class="hover:text-white transition-colors">Personal</a>
+                <span class="text-white/20">|</span>
+                <a href="#cards" class="hover:text-white transition-colors">Business</a>
+                <span class="text-white/20">|</span>
+                <a href="#login-widget" class="hover:text-white transition-colors flex items-center gap-1"><i class="fa-solid fa-globe text-xs"></i> EN-US</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+
+                <!-- Amex Brand Logo -->
+                <div class="flex items-center space-x-8">
+                    <a href="#" class="flex items-center">
+                        <div class="bg-amex-blue text-white font-extrabold text-2xl tracking-tighter px-3.5 py-1.5 rounded shadow-md flex flex-col justify-center items-center leading-none">
+                            <span class="text-[15px] tracking-widest font-black uppercase">AmexLanding</span>
+                            <span class="text-[13px] tracking-widest font-black uppercase border-t border-white/40 pt-0.5 mt-0.5">Page</span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Nav Links -->
+                    <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold text-gray-700">
+                        <a href="#cards" class="hover:text-amex-blue transition-colors py-2 border-b-2 border-transparent hover:border-amex-blue">Cards</a>
+                        <a href="#calculator" class="hover:text-amex-blue transition-colors py-2 border-b-2 border-transparent hover:border-amex-blue">Rewards Calculator</a>
+                        <a href="#benefits" class="hover:text-amex-blue transition-colors py-2 border-b-2 border-transparent hover:border-amex-blue">Travel & Lounges</a>
+                        <a href="#benefits" class="hover:text-amex-blue transition-colors py-2 border-b-2 border-transparent hover:border-amex-blue">Business</a>
+                    </div>
+                </div>
+
+                <!-- Right Nav Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#login-widget" class="text-amex-navy font-bold text-sm hover:text-amex-blue px-3 py-2 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-xs"></i> Log In
+                    </a>
+                    <button onclick="openApplyModal('The Platinum Card®')" class="bg-amex-blue hover:bg-amex-deepBlue text-white text-sm font-bold px-5 py-2.5 rounded shadow-sm transition-all transform hover:-translate-y-0.5">
+                        Apply Now
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="mobileMenuBtn" class="text-gray-700 hover:text-amex-blue focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#cards" class="block text-gray-700 font-semibold py-2 border-b border-gray-100">Cards</a>
+            <a href="#calculator" class="block text-gray-700 font-semibold py-2 border-b border-gray-100">Rewards Calculator</a>
+            <a href="#benefits" class="block text-gray-700 font-semibold py-2 border-b border-gray-100">Travel & Lounges</a>
+            <a href="#benefits" class="block text-gray-700 font-semibold py-2 border-b border-gray-100">Business</a>
+            <div class="pt-4 flex flex-col space-y-3">
+                <a href="#login-widget" class="w-full text-center text-amex-navy font-bold py-2 rounded border border-amex-navy">Log In</a>
+                <button onclick="openApplyModal('The Platinum Card®')" class="w-full bg-amex-blue text-white font-bold py-2.5 rounded shadow">Apply Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION WITH LOGIN PORTAL -->
+    <section class="relative bg-amex-navy text-white overflow-hidden py-16 lg:py-24">
+        <div class="absolute inset-0 bg-gradient-to-r from-amex-navy via-amex-deepBlue to-slate-900 opacity-95"></div>
+        <div class="absolute -right-20 -top-20 w-96 h-96 bg-amex-blue/20 rounded-full blur-3xl"></div>
+        <div class="absolute left-1/3 bottom-0 w-80 h-80 bg-blue-400/10 rounded-full blur-2xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Hero Main Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md border border-white/15 text-xs font-bold tracking-wider text-blue-200 uppercase">
+                        <i class="fa-solid fa-crown text-amex-gold"></i> Premium Membership Privileges
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none">
+                        AmexLandindPage <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-white to-blue-400">Membership™</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-normal">
+                        Elevate your everyday life and global travel with luxury airport lounge access, 24/7 concierge backing, high-yield cash back, and unmatched point rewards.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                        <button onclick="openApplyModal('The Platinum Card®')" class="bg-amex-blue hover:bg-blue-600 text-white font-bold px-8 py-4 rounded-md shadow-lg shadow-blue-500/25 transition-all text-center flex items-center justify-center gap-2">
+                            Apply Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                        <a href="#cards" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-4 rounded-md backdrop-blur-md border border-white/20 transition-all text-center">
+                            Explore Cards
+                        </a>
+                    </div>
+
+                    <!-- Trust Indicators -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">140M+</p>
+                            <p class="text-[11px] text-gray-400 uppercase font-semibold tracking-wider mt-0.5">Cards Worldwide</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">1,400+</p>
+                            <p class="text-[11px] text-gray-400 uppercase font-semibold tracking-wider mt-0.5">Airport Lounges</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">24/7</p>
+                            <p class="text-[11px] text-gray-400 uppercase font-semibold tracking-wider mt-0.5">Concierge Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Log-In Portal Widget -->
+                <div id="login-widget" class="lg:col-span-5">
+                    <div class="glass-panel p-6 sm:p-8 rounded-2xl shadow-2xl relative">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-extrabold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-user-shield text-amex-blue"></i> Card Member Log In
+                            </h3>
+                            <span class="text-[11px] font-semibold text-gray-300 bg-white/10 px-2.5 py-1 rounded-full border border-white/10">256-bit Encrypted</span>
+                        </div>
+
+                        <form method="post" asp-page-handler="Login" class="space-y-4" onsubmit="event.preventDefault(); handleLoginSubmit();">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-200 uppercase tracking-wider mb-1">Account Type</label>
+                                <select class="w-full bg-white/10 border border-white/20 rounded-md px-3.5 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-amex-blue text-sm font-medium">
+                                    <option class="text-gray-900" value="card">Cards - My Account</option>
+                                    <option class="text-gray-900" value="merchant">Merchant Account</option>
+                                    <option class="text-gray-900" value="business">Corporate / Business</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-200 uppercase tracking-wider mb-1">User ID</label>
+                                <div class="relative">
+                                    <input type="text" id="loginUserId" required placeholder="Enter User ID"
+                                           class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amex-blue transition-all text-sm" />
+                                    <i class="fa-solid fa-user absolute right-3.5 top-3.5 text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-200 uppercase tracking-wider mb-1">Password</label>
+                                <div class="relative">
+                                    <input type="password" id="loginPassword" required placeholder="Enter Password"
+                                           class="w-full bg-white/10 border border-white/20 rounded-md px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amex-blue transition-all text-sm" />
+                                    <i class="fa-solid fa-lock absolute right-3.5 top-3.5 text-gray-400 text-sm"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs text-gray-300 pt-1">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="checkbox" class="rounded bg-white/10 border-white/20 text-amex-blue focus:ring-0 mr-2">
+                                    Remember Me
+                                </label>
+                                <a href="#" class="text-blue-300 font-medium hover:underline">Forgot ID/Password?</a>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-amex-blue hover:from-blue-600 hover:to-amex-deepBlue text-white font-bold py-3.5 rounded-md shadow-lg transition-all text-sm tracking-wide uppercase">
+                                Log In
+                            </button>
+
+                            <div id="loginFeedback" class="hidden text-xs p-2.5 rounded text-center font-medium"></div>
+
+                            <div class="text-center pt-2 border-t border-white/10">
+                                <p class="text-xs text-gray-300">
+                                    Don't have an online account?
+                                    <a href="#" class="text-white font-bold hover:underline ml-1">Register Now</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CARD SHOWCASE & TAB SELECTOR -->
+    <section id="cards" class="py-20 bg-gray-100 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-amex-blue font-black text-xs tracking-widest uppercase">Find Your Ideal Card</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-amex-navy mt-2">Cards built for how you spend, travel, and relax.</h2>
+                <p class="text-gray-600 mt-3 text-sm">Switch between cards to inspect details or hover over cards to preview the reverse side.</p>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex bg-white p-1.5 rounded-xl shadow-md border border-gray-200 gap-1 sm:gap-2">
+                    <button onclick="switchTab('platinum')" id="tab-platinum" class="card-tab px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amex-navy text-white shadow">
+                        Platinum Card®
+                    </button>
+                    <button onclick="switchTab('gold')" id="tab-gold" class="card-tab px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-amex-navy">
+                        Amex Gold®
+                    </button>
+                    <button onclick="switchTab('blue')" id="tab-blue" class="card-tab px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-amex-navy">
+                        Blue Cash Everyday®
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card View Cards Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white rounded-2xl shadow-xl p-6 sm:p-10 border border-gray-200">
+
+                <!-- Left: Interactive Flip Card Rendering -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="perspective-1000 w-full max-w-sm h-56 cursor-pointer group" onclick="toggleCardFlip(this)">
+                        <div id="interactiveCardContainer" class="relative w-full h-full transform-style-3d shadow-2xl rounded-2xl">
+
+                            <!-- Front of Card -->
+                            <div id="cardFrontVisual" class="absolute inset-0 w-full h-full rounded-2xl p-6 bg-platinum-card text-gray-900 shadow-xl flex flex-col justify-between border border-white/60 backface-hidden">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p id="cardFrontBrand" class="text-xs font-black tracking-widest uppercase text-gray-800">AmexLandingPage</p>
+                                        <p id="cardFrontName" class="text-[10px] font-bold text-gray-600 uppercase tracking-wider">Platinum Member</p>
+                                    </div>
+                                    <i class="fa-solid fa-wifi text-gray-700 text-lg"></i>
+                                </div>
+                                <div class="flex items-center gap-3 my-auto">
+                                    <div class="w-11 h-8 rounded-md chip-gradient border border-amber-600/40 shadow-inner"></div>
+                                    <i class="fa-solid fa-contactless text-gray-500 text-xl"></i>
+                                </div>
+                                <div class="flex justify-between items-end">
+                                    <div>
+                                        <p id="cardNumberDisplay" class="text-xs font-mono font-bold tracking-widest text-gray-800">3759 •••••• 81004</p>
+                                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-600 mt-0.5">Valued Member Since 19</p>
+                                    </div>
+                                    <div class="bg-amex-blue text-white font-black text-xs px-2 py-1 rounded tracking-tighter">
+                                        AMEX
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Back of Card -->
+                            <div class="absolute inset-0 w-full h-full rounded-2xl p-6 bg-gray-900 text-white shadow-xl flex flex-col justify-between rotate-y-180 backface-hidden border border-gray-700">
+                                <div class="w-full h-10 bg-black -mx-6 mt-2"></div>
+                                <div class="space-y-1">
+                                    <div class="bg-white text-gray-900 text-right font-mono px-3 py-1 rounded text-xs font-bold">
+                                        CVV: 8492
+                                    </div>
+                                    <p class="text-[9px] text-gray-400 leading-tight">Authorized Signature - Not Transferable. Issued by AmexLP National Bank.</p>
+                                </div>
+                                <div class="flex justify-between items-center text-[10px] text-gray-400">
+                                    <span>24/7 Global Assistance: 1-800-528-4800</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-4 flex items-center gap-1.5"><i class="fa-solid fa-rotate text-xs"></i> Click card to flip and view reverse</p>
+                </div>
+
+                <!-- Right: Card Dynamic Details -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h3 id="cardDetailTitle" class="text-2xl sm:text-3xl font-black text-amex-navy">The Platinum Card®</h3>
+                            <span id="cardDetailBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-gray-100 text-gray-800">Premium Travel</span>
+                        </div>
+                        <p id="cardDetailSub" class="text-gray-600 text-sm mt-1">The ultimate card for global jetsetters, VIP travel status, and luxury lifestyle rewards.</p>
+                    </div>
+
+                    <!-- Key Perks Dynamic Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-y border-gray-100 py-4">
+                        <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-500 font-semibold uppercase">Welcome Offer</p>
+                            <p id="cardDetailBonus" class="text-lg font-extrabold text-amex-blue mt-0.5">80,000 Points</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5">After spending $8,000 in first 6 months.</p>
+                        </div>
+
+                        <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-100">
+                            <p class="text-xs text-gray-500 font-semibold uppercase">Annual Fee</p>
+                            <p id="cardDetailFee" class="text-lg font-extrabold text-amex-navy mt-0.5">$695</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Rates & disclosures apply.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bullet Perks -->
+                    <ul id="cardDetailList" class="space-y-2.5 text-sm text-gray-700">
+                        <!-- Populated by JS -->
+                    </ul>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4">
+                        <button id="cardApplyBtn" onclick="openApplyModal('The Platinum Card®')" class="bg-amex-navy hover:bg-amex-blue text-white font-bold px-6 py-3 rounded-lg shadow transition-colors text-sm text-center">
+                            Apply Now for The Platinum Card®
+                        </button>
+                        <a href="#calculator" class="border border-gray-300 text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors text-sm text-center">
+                            Calculate Rewards
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- REWARDS CALCULATOR WIDGET -->
+    <section id="calculator" class="py-20 bg-amex-navy text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-amex-gold font-extrabold text-xs tracking-widest uppercase">Rewards Spend Estimator</span>
+                    <h2 class="text-3xl sm:text-4xl font-black leading-tight">See how fast your spending turns into rewards.</h2>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Adjust your monthly spend sliders to estimate how many Membership Rewards® points you could earn each year across major spending categories.
+                    </p>
+
+                    <div class="p-4 bg-white/5 rounded-xl border border-white/10 text-xs text-gray-300 space-y-2">
+                        <div class="flex items-center gap-2 text-white font-bold">
+                            <i class="fa-solid fa-plane-up text-amex-blue"></i> Flexible Redemption Options
+                        </div>
+                        <p>Transfer points 1:1 to leading airline & hotel loyalty programs, or use points to book travel directly through AmexTravel.com.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white text-gray-900 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                    <h3 class="text-xl font-bold text-amex-navy mb-6 pb-2 border-b border-gray-200">Interactive Spend Calculator</h3>
+
+                    <!-- Sliders -->
+                    <div class="space-y-6">
+                        <!-- Dining & Restaurants -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-utensils text-amex-gold"></i> Dining & Restaurants</span>
+                                <span class="text-amex-blue font-bold" id="diningValue">$600 / mo</span>
+                            </div>
+                            <input type="range" id="diningInput" min="0" max="3000" step="50" value="600"
+                                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-amex-blue" oninput="updateCalculator()">
+                        </div>
+
+                        <!-- Flights & Travel -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-plane text-amex-blue"></i> Flights & Travel</span>
+                                <span class="text-amex-blue font-bold" id="travelValue">$500 / mo</span>
+                            </div>
+                            <input type="range" id="travelInput" min="0" max="5000" step="100" value="500"
+                                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-amex-blue" oninput="updateCalculator()">
+                        </div>
+
+                        <!-- U.S. Supermarkets -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-2">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-cart-shopping text-emerald-600"></i> U.S. Supermarkets</span>
+                                <span class="text-amex-blue font-bold" id="groceriesValue">$800 / mo</span>
+                            </div>
+                            <input type="range" id="groceriesInput" min="0" max="3000" step="50" value="800"
+                                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-amex-blue" oninput="updateCalculator()">
+                        </div>
+                    </div>
+
+                    <!-- Calculated Output Panel -->
+                    <div class="mt-8 bg-amex-lightBlue/60 rounded-xl p-6 border border-amex-blue/20 flex flex-col sm:flex-row justify-between items-center gap-6">
+                        <div>
+                            <p class="text-xs uppercase font-black text-amex-navy tracking-wider">Estimated Annual Points</p>
+                            <p class="text-3xl sm:text-4xl font-black text-amex-blue mt-1" id="totalPoints">97,200 <span class="text-sm font-bold text-gray-700">Pts / Year</span></p>
+                            <p class="text-xs text-gray-600 mt-1">Estimated travel redemption value: <span id="cashVal" class="font-bold text-gray-900">$972</span></p>
+                        </div>
+                        <button onclick="openApplyModal('Selected Rewards Offer')" class="w-full sm:w-auto bg-amex-navy hover:bg-amex-blue text-white font-bold px-6 py-3 rounded-lg shadow transition-all text-sm whitespace-nowrap">
+                            Claim Offer
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PREMIUM BENEFITS GRID -->
+    <section id="benefits" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amex-blue font-black text-xs tracking-widest uppercase">The Membership Advantage</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-amex-navy mt-2">More than a card. Extraordinary backing.</h2>
+                <p class="text-gray-600 mt-3 text-sm">Discover the industry-leading privileges and luxury protection included with your Card.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Benefit 1 -->
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 bg-amex-blue/10 rounded-xl flex items-center justify-center text-amex-blue text-xl mb-4">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-amex-navy mb-2">Centurion® Lounges</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Unwind in over 1,400 airport lounges in 140 countries through The Global Lounge Collection®.
+                    </p>
+                </div>
+
+                <!-- Benefit 2 -->
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 bg-amex-gold/10 rounded-xl flex items-center justify-center text-amex-darkGold text-xl mb-4">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-amex-navy mb-2">Global Dining Access</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Exclusive prime-time table reservations at top-rated restaurants globally via Resy.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 -->
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-600 text-xl mb-4">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-amex-navy mb-2">Annual Credits</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Enjoy statement credits for Uber Cash, digital entertainment subscriptions, hotels, and dining.
+                    </p>
+                </div>
+
+                <!-- Benefit 4 -->
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center text-emerald-600 text-xl mb-4">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-amex-navy mb-2">24/7 Concierge</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Personalized assistance for securing concert tickets, travel itineraries, and special events.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- APPLICATION MODAL DRAWER -->
+    <div id="applyModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-200 transform transition-all">
+
+            <div class="bg-amex-navy text-white p-6 flex justify-between items-center">
+                <div>
+                    <h3 class="font-extrabold text-lg" id="modalCardTitle">Apply for The Platinum Card®</h3>
+                    <p class="text-xs text-gray-300">Fast decision in as little as 60 seconds.</p>
+                </div>
+                <button onclick="closeApplyModal()" class="text-gray-300 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form Steps -->
+            <form method="post" asp-page-handler="Apply" class="p-6 space-y-4" onsubmit="event.preventDefault(); handleApplySubmit();">
+                <input type="hidden" id="selectedCardInput" name="SelectedCard" value="" />
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Full Legal Name</label>
+                        <input type="text" required placeholder="John H. Doe" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amex-blue focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Email Address</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amex-blue focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Phone Number</label>
+                            <input type="tel" required placeholder="(555) 000-0000" class="w-full border border-gray-300 rounded-md px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amex-blue focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Total Annual Gross Income</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-2.5 text-gray-500 text-sm">$</span>
+                            <input type="number" required placeholder="85,000" class="w-full border border-gray-300 rounded-md pl-8 pr-3.5 py-2.5 text-sm focus:ring-2 focus:ring-amex-blue focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2 pt-2">
+                        <input type="checkbox" required id="terms" class="mt-1 rounded text-amex-blue focus:ring-0">
+                        <label for="terms" class="text-xs text-gray-600">
+                            I agree to the <a href="#" class="text-amex-blue underline font-semibold">Terms & Conditions</a> and authorize AmexLP to review my credit history.
+                        </label>
+                    </div>
+                </div>
+
+                <div id="applyFeedback" class="hidden text-xs p-3 rounded text-center font-semibold"></div>
+
+                <div class="pt-4 flex gap-3">
+                    <button type="button" onclick="closeApplyModal()" class="w-1/3 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 rounded-md text-sm transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="w-2/3 bg-amex-blue hover:bg-amex-deepBlue text-white font-bold py-3 rounded-md text-sm shadow transition-colors uppercase">
+                        Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pb-8 border-b border-gray-800">
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Products & Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#cards" class="hover:text-white transition-colors">Credit Cards</a></li>
+                        <li><a href="#cards" class="hover:text-white transition-colors">Business Cards</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Savings Accounts</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Personal Loans</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">Travel Privileges</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#benefits" class="hover:text-white transition-colors">AmexLP Travel</a></li>
+                        <li><a href="#benefits" class="hover:text-white transition-colors">Centurion Lounge</a></li>
+                        <li><a href="#benefits" class="hover:text-white transition-colors">Fine Hotels + Resorts</a></li>
+                        <li><a href="#benefits" class="hover:text-white transition-colors">Global Dining Access</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">My Account</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#login-widget" class="hover:text-white transition-colors">Pay Bill</a></li>
+                        <li><a href="#login-widget" class="hover:text-white transition-colors">Check Points Balance</a></li>
+                        <li><a href="#login-widget" class="hover:text-white transition-colors">Manage Cards</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Amex Mobile App</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3 uppercase tracking-wider">About Amex</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Investor Relations</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Newsroom</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Corporate Responsibility</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-[11px] leading-relaxed text-gray-500 space-y-3">
+                <p>Welcome bonus offers, rates, and terms are subject to credit approval and change. Points earned depend on eligible purchases made with your Card.</p>
+                <p>© @DateTime.Now.Year American Express Company. All rights reserved. Users of this site agree to be bound by the terms of the American Express Web Site Rules and Regulations.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 text-gray-400">
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <div class="flex space-x-6 text-[11px]">
+                    <a href="#" class="hover:text-white">Privacy Center</a>
+                    <a href="#" class="hover:text-white">Security Terms</a>
+                    <a href="#" class="hover:text-white">AdChoices</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPT LOGIC -->
+    <script>
+            // Card Data Object for Dynamic Switching
+            const cardData = {
+                platinum: {
+                    title: "The Platinum Card®",
+                    badge: "Premium Travel",
+                    badgeColor: "bg-gray-200 text-gray-800",
+                    sub: "The ultimate card for global jetsetters, VIP lounge access, and luxury lifestyle perks.",
+                    bonus: "80,000 Points",
+                    fee: "$695",
+                    bgClass: "bg-platinum-card text-gray-900 border-white/60",
+                    number: "3759 •••••• 81004",
+                    brandText: "American Express",
+                    brandSub: "Platinum Member",
+                    list: [
+                        "<strong>5X Points</strong> on flights booked directly with airlines or Amex Travel.",
+                        "<strong>$200</strong> Annual Hotel Credit on prepaid Fine Hotels + Resorts® bookings.",
+                        "<strong>Global Lounge Collection®</strong> access across 1,400+ lounges worldwide.",
+                        "<strong>$240</strong> Digital Entertainment Credit & $200 Uber Cash annually."
+                    ]
+                },
+                gold: {
+                    title: "American Express® Gold",
+                    badge: "Dining & Groceries",
+                    badgeColor: "bg-amber-100 text-amber-900",
+                    sub: "Designed for food lovers with high point multipliers on dining out and supermarkets.",
+                    bonus: "60,000 Points",
+                    fee: "$250",
+                    bgClass: "bg-gold-card text-gray-900 border-amber-300",
+                    number: "3759 •••••• 32001",
+                    brandText: "American Express",
+                    brandSub: "Gold Member",
+                    list: [
+                        "<strong>4X Points</strong> at worldwide restaurants & U.S. Supermarkets (up to $25k/yr).",
+                        "<strong>3X Points</strong> on flights booked directly with airlines.",
+                        "<strong>$120</strong> Annual Dining Credit & $120 Uber Cash for dining on the go.",
+                        "<strong>$100</strong> Experience Credit with The Hotel Collection bookings."
+                    ]
+                },
+                blue: {
+                    title: "Blue Cash Everyday®",
+                    badge: "Everyday Cash Back",
+                    badgeColor: "bg-blue-100 text-amex-blue",
+                    sub: "Everyday cash back on shopping, gas stations, and online retail with zero annual fee.",
+                    bonus: "$200 Credit",
+                    fee: "$0",
+                    bgClass: "bg-blue-card text-white border-blue-400",
+                    number: "3759 •••••• 10092",
+                    brandText: "American Express",
+                    brandSub: "Blue Cash Member",
+                    list: [
+                        "<strong>3% Cash Back</strong> on U.S. online retail purchases (up to $6k/yr).",
+                        "<strong>3% Cash Back</strong> at U.S. Supermarkets & Gas Stations (up to $6k/yr).",
+                        "<strong>$0 Annual Fee</strong> with cash back received as reward dollars.",
+                        "<strong>$84</strong> Disney Bundle Credit ($7/month statement credit)."
+                    ]
+                }
+            };
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Tab Switcher Function
+            function switchTab(cardKey) {
+                const data = cardData[cardKey];
+
+                // Update Tab UI States
+                document.querySelectorAll('.card-tab').forEach(tab => {
+                    tab.className = "card-tab px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-gray-600 hover:text-amex-navy";
+                });
+                const activeTab = document.getElementById(`tab-${cardKey}`);
+                activeTab.className = "card-tab px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-amex-navy text-white shadow";
+
+                // Update Card Front Visual
+                const cardFront = document.getElementById('cardFrontVisual');
+                cardFront.className = `absolute inset-0 w-full h-full rounded-2xl p-6 shadow-xl flex flex-col justify-between backface-hidden border ${data.bgClass}`;
+                document.getElementById('cardFrontBrand').innerText = data.brandText;
+                document.getElementById('cardFrontName').innerText = data.brandSub;
+                document.getElementById('cardNumberDisplay').innerText = data.number;
+
+                // Update Text Details
+                document.getElementById('cardDetailTitle').innerText = data.title;
+                document.getElementById('cardDetailBadge').innerText = data.badge;
+                document.getElementById('cardDetailBadge').className = `text-xs font-bold px-2.5 py-1 rounded ${data.badgeColor}`;
+                document.getElementById('cardDetailSub').innerText = data.sub;
+                document.getElementById('cardDetailBonus').innerText = data.bonus;
+                document.getElementById('cardDetailFee').innerText = data.fee;
+
+                // Update Bullet List
+                const listContainer = document.getElementById('cardDetailList');
+                listContainer.innerHTML = data.list.map(item => `
+                    <li class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-circle-check text-amex-blue"></i>
+                        <span>${item}</span>
+                    </li>
+                `).join('');
+
+                // Update Apply button text
+                document.getElementById('cardApplyBtn').innerText = `Apply Now for ${data.title}`;
+                document.getElementById('cardApplyBtn').setAttribute('onclick', `openApplyModal('${data.title}')`);
+            }
+
+            // Card Flip Effect
+            function toggleCardFlip(element) {
+                const container = element.firstElementChild;
+                container.classList.toggle('rotate-y-180');
+            }
+
+            // Dynamic Rewards Calculator Formula
+            function updateCalculator() {
+                const dining = parseInt(document.getElementById('diningInput').value);
+                const travel = parseInt(document.getElementById('travelInput').value);
+                const groceries = parseInt(document.getElementById('groceriesInput').value);
+
+                document.getElementById('diningValue').innerText = `$${dining} / mo`;
+                document.getElementById('travelValue').innerText = `$${travel} / mo`;
+                document.getElementById('groceriesValue').innerText = `$${groceries} / mo`;
+
+                // Weighted Point multipliers
+                const annualPoints = (dining * 12 * 4) + (travel * 12 * 5) + (groceries * 12 * 4);
+                const cashVal = Math.round(annualPoints * 0.01);
+
+                document.getElementById('totalPoints').innerHTML = `${annualPoints.toLocaleString()} <span class="text-sm font-bold text-gray-700">Pts / Year</span>`;
+                document.getElementById('cashVal').innerText = `$${cashVal.toLocaleString()}`;
+            }
+
+            // Application Modal Handlers
+            function openApplyModal(cardName) {
+                document.getElementById('modalCardTitle').innerText = `Apply for ${cardName}`;
+                document.getElementById('selectedCardInput').value = cardName;
+                document.getElementById('applyModal').classList.remove('hidden');
+            }
+
+            function closeApplyModal() {
+                document.getElementById('applyModal').classList.add('hidden');
+                const feedback = document.getElementById('applyFeedback');
+                feedback.classList.add('hidden');
+            }
+
+            function handleLoginSubmit() {
+                const feedback = document.getElementById('loginFeedback');
+                feedback.className = "text-xs p-2.5 rounded text-center font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                feedback.innerText = "Redirecting to your Secure Member Portal...";
+                feedback.classList.remove('hidden');
+            }
+
+            function handleApplySubmit() {
+                const feedback = document.getElementById('applyFeedback');
+                feedback.className = "text-xs p-3 rounded text-center font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300";
+                feedback.innerText = "Application submitted! Reviewing credit approval decision...";
+                feedback.classList.remove('hidden');
+                setTimeout(() => {
+                    closeApplyModal();
+                }, 2500);
+            }
+
+            // Initialize default tab on load
+            window.onload = function() {
+                switchTab('platinum');
+            };
+    </script>
+</body>
+</html>
